@@ -6,10 +6,11 @@ build time, and browsers with Do Not Track enabled are skipped.
 
 ## Turn it on
 
-1. Create a free project at https://posthog.com and copy the project API key (`phc_...`).
-2. `cp apps/demo/.env.example apps/demo/.env.production.local` and paste the key in.
+1. The project key is already set in `apps/demo/.env.production` (it is a public key that
+   can only send events, so it is safe to commit). To use a different PostHog project,
+   put your key in `apps/demo/.env.production.local` (git-ignored), which takes priority.
    EU projects also set `VITE_POSTHOG_HOST=https://eu.i.posthog.com`.
-3. Build and deploy as usual: `pnpm build`, then `pnpm --filter demo deploy`.
+2. Build and deploy as usual: `pnpm build`, then `pnpm --filter demo deploy`.
 
 ## Events
 
