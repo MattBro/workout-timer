@@ -28,6 +28,8 @@ export type {
   TimerContextValue
 } from './contexts/TimerContext';
 
+export type { TimerLifecycleEvent } from './lifecycle/lifecycleTracker';
+
 export type {
   Theme
 } from './contexts/ThemeContext';
