@@ -6,12 +6,10 @@
 
 import type { Timer } from '@workout-timer/core';
 import { createTimer, CountdownWrapper } from '@workout-timer/core';
-import { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 import type { TimerConfig } from '../hooks/useTimerConfig';
-import { attachLifecycleTracker } from '../lifecycle/lifecycleTracker';
-import type { TimerLifecycleEvent } from '../lifecycle/lifecycleTracker';
 import type { ExtendedTimerSnapshot } from '../types/timer.types';
 import { TimerError, TimerErrorType } from '../types/timer.types';
 
@@ -59,25 +57,15 @@ interface TimerProviderProps {
   soundEnabled?: boolean;
   countdownEnabled?: boolean;
   countdownTime?: number;
-  /**
-   * Optional vendor-neutral lifecycle hook (start / pause / complete / abandon).
-   * Use it to feed your own analytics. Errors thrown here are swallowed.
-   */
-  onTimerEvent?: (event: TimerLifecycleEvent) => void;
 }
 
-export function TimerProvider({
-  children,
+export function TimerProvider({ 
+  children, 
   config,
   soundEnabled = true,
   countdownEnabled = true,
-  countdownTime = 10,
-  onTimerEvent
+  countdownTime = 10
 }: TimerProviderProps) {
-  // Kept in a ref so a new callback identity never rebuilds the timer.
-  const onTimerEventRef = useRef(onTimerEvent);
-  onTimerEventRef.current = onTimerEvent;
-
   const [timer, setTimer] = useState<Timer | null>(null);
   const [snapshot, setSnapshot] = useState<ExtendedTimerSnapshot | null>(null);
   const [roundCount, setRoundCount] = useState(0);
@@ -96,20 +84,12 @@ export function TimerProvider({
 
       // Create new timer based on config
       let newTimer = createTimer(config) as Timer;
-
+      
       // Wrap with countdown if enabled
-      const hasCountdown = countdownEnabled && countdownTime > 0;
-      if (hasCountdown) {
+      if (countdownEnabled && countdownTime > 0) {
         newTimer = new CountdownWrapper(newTimer, countdownTime) as Timer;
       }
-
-      attachLifecycleTracker(newTimer, {
-        timerType: config.type,
-        config,
-        countdownEnabled: hasCountdown,
-        emit: (event) => onTimerEventRef.current?.(event),
-      });
-
+      
       // Set up event listeners
       newTimer.on('tick', (...args: unknown[]) => {
         const snap = args[0] as ExtendedTimerSnapshot;
