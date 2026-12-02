@@ -7,7 +7,7 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import { TimerProvider, ThemeProvider, useTimerConfig } from '@workout-timer/react';
-import type { TimerConfig, TimerLifecycleEvent } from '@workout-timer/react';
+import type { TimerConfig } from '@workout-timer/react';
 import { useEffect, useState } from 'react';
 
 import type { IntervalBlock } from './AdvancedIntervalEditor';
@@ -23,8 +23,6 @@ export interface WorkoutTimerProps {
   className?: string;
   theme?: 'dark' | 'light' | 'charcoal';
   soundEnabled?: boolean;
-  /** Vendor-neutral start / pause / complete / abandon hook, e.g. for analytics. */
-  onTimerEvent?: (event: TimerLifecycleEvent) => void;
 }
 
 export function WorkoutTimer({
@@ -33,7 +31,6 @@ export function WorkoutTimer({
   className,
   theme = 'charcoal',
   soundEnabled: soundEnabledProp = true,
-  onTimerEvent,
 }: WorkoutTimerProps) {
   const [showSettings, setShowSettings] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -180,7 +177,6 @@ export function WorkoutTimer({
         soundEnabled={soundEnabled}
         countdownEnabled={(config as any).countdownEnabled}
         countdownTime={(config as any).countdownTime}
-        onTimerEvent={onTimerEvent}
       >
         {/* Lock background scroll when settings are open (iOS friendly) */}
         <BodyScrollLock active={showSettings} />
