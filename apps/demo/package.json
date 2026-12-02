@@ -9,10 +9,12 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@workout-timer/ui": "workspace:*",
+    "@posthog/react": "1",
     "@radix-ui/react-slider": "^1.3.6",
     "@workout-timer/core": "workspace:*",
     "@workout-timer/react": "workspace:*",
+    "@workout-timer/ui": "workspace:*",
+    "posthog-js": "1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-mobile-picker": "^1.2.0"
